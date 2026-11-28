@@ -39,7 +39,7 @@ export default function Home() {
 
   return (
     <>
-      <section className="sec hero-grid grid items-center gap-10 !pt-10 md:min-h-[650px] md:grid-cols-[1.08fr_.92fr] md:!pt-14">
+      <section className="sec hero-grid grid items-center gap-8 !pt-8 sm:gap-10 sm:!pt-10 lg:min-h-[650px] lg:grid-cols-[1.08fr_.92fr] lg:!pt-14">
         <div className="hero-copy">
           <span className="chip inline-flex items-center gap-2 border-accent/20 bg-accent/[.07] text-ink">
             <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />

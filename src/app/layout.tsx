@@ -41,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div>
           <h2 className="text-sm font-semibold text-ink">Let&apos;s connect</h2>
           <p className="mt-4 text-sm leading-relaxed text-mute">Open to AI/ML opportunities and thoughtful collaborations.</p>
-          <a href={`mailto:${EMAIL}`} className="mt-4 inline-flex items-center gap-2 text-sm text-accent transition hover:text-gold">
+          <a href={`mailto:${EMAIL}`} className="mt-4 inline-flex max-w-full items-center gap-2 break-all text-sm text-accent transition hover:text-gold">
             {EMAIL}<ArrowUpRight size={15} />
           </a>
         </div>

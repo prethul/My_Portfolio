@@ -7,15 +7,22 @@ const links = [["Home","/"],["About","/about"],["Skills","/skills"],["Projects",
 export default function Navbar() {
   const path = usePathname(); const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, []);
   return (<header className="sticky top-0 z-50 border-b border-white/10 bg-bg/70 backdrop-blur-xl">
-    <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-      <Link href="/" className="font-serif text-xl">Prethul<span className="text-accent">.</span></Link>
+    <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-8">
+      <Link href="/" className="navbar-brand font-serif text-xl">Prethul<span className="text-accent">.</span></Link>
       <div className="hidden gap-5 text-sm xl:gap-6 lg:flex">{links.map(([l, h]) => (
         <Link key={h} href={h} aria-current={path === h ? "page" : undefined} className={`transition hover:text-accent ${path === h ? "text-accent" : "text-mute"}`}>{l}</Link>))}</div>
       <div className="flex items-center gap-2">
-        <a href="/resume.pdf" download className="btn bg-gradient-to-r from-accent to-gold !py-2 text-bg">Resume</a>
+        <a href="/resume.pdf" download className="btn bg-gradient-to-r from-accent to-gold !px-3 !py-2 text-xs text-bg sm:!px-4 sm:text-sm">Resume</a>
         <button className="rounded-lg p-2 transition hover:bg-white/5 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X size={22}/> : <Menu size={22}/>}</button></div></nav>
-    {open && <div className="flex flex-col gap-4 border-t border-white/10 bg-panel px-5 py-5 lg:hidden">{links.map(([l, h]) => (
-      <Link key={h} href={h} aria-current={path === h ? "page" : undefined} className={path === h ? "text-accent" : "text-mute"}>{l}</Link>))}</div>}
+    {open && <div className="mobile-menu flex max-h-[calc(100vh-4rem)] flex-col gap-1 overflow-y-auto border-t border-white/10 bg-panel/95 px-4 py-4 shadow-2xl backdrop-blur-xl lg:hidden">{links.map(([l, h]) => (
+      <Link key={h} href={h} aria-current={path === h ? "page" : undefined} className={`rounded-lg px-3 py-3 ${path === h ? "bg-accent/[.08] text-accent" : "text-mute hover:bg-white/[.04] hover:text-ink"}`}>{l}</Link>))}</div>}
   </header>);
 }
