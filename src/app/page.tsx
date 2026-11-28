@@ -1,16 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  BrainCircuit,
-  Github,
-  Linkedin,
-  Mail,
-  MapPin,
-  Workflow,
-  Code2,
+  ArrowDown, ArrowRight, ArrowUpRight, BrainCircuit, Github, Linkedin,
+  Mail, MapPin, Workflow, Code2, Sparkles, Download,
 } from "lucide-react";
 import Typewriter from "@/components/Typewriter";
 import Spot from "@/components/Spot";
@@ -18,6 +10,16 @@ import Reveal from "@/components/Reveal";
 import { EMAIL, GH, LI, projects } from "@/data/site";
 
 const tech = ["Python", "PyTorch", "LangChain", "Gemini", "OpenAI", "n8n", "FastAPI", "Streamlit", "Pandas", "NumPy", "Hugging Face", "Git"];
+const floatingSkills = [
+  { label: "Python", className: "hero-badge hero-badge-1" },
+  { label: "PyTorch", className: "hero-badge hero-badge-2" },
+  { label: "Deep Learning", className: "hero-badge hero-badge-3" },
+  { label: "LangChain", className: "hero-badge hero-badge-4" },
+  { label: "Generative AI", className: "hero-badge hero-badge-5" },
+  { label: "RAG", className: "hero-badge hero-badge-6" },
+  { label: "FastAPI", className: "hero-badge hero-badge-7" },
+  { label: "SQL", className: "hero-badge hero-badge-8" },
+];
 const tiles = [
   ["About", "/about", "Who I am and what I build"],
   ["Skills", "/skills", "Tools and technologies I use"],
@@ -37,51 +39,40 @@ export default function Home() {
 
   return (
     <>
-      <section className="sec grid items-center gap-12 !pt-14 md:min-h-[610px] md:grid-cols-[1.15fr_.85fr] md:!pt-16">
-        <div className="animate-fadeUp">
-          <span className="chip inline-flex items-center gap-2 border-accent/20 bg-accent/[.06] text-ink">
+      <section className="sec hero-grid grid items-center gap-10 !pt-10 md:min-h-[650px] md:grid-cols-[1.08fr_.92fr] md:!pt-14">
+        <div className="hero-copy">
+          <span className="chip inline-flex items-center gap-2 border-accent/20 bg-accent/[.07] text-ink">
             <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
             Open to AI/ML opportunities
           </span>
-          <h1 className="mt-6 max-w-3xl font-serif text-4xl leading-[1.12] sm:text-5xl lg:text-6xl">
-            Building intelligent solutions through <span className="grad-text">AI &amp; engineering.</span>
+          <p className="mt-7 text-sm font-medium uppercase tracking-[0.32em] text-mute">Hello, I&apos;m</p>
+          <h1 className="mt-3 max-w-3xl text-5xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl lg:text-[5.25rem]">
+            Dipto Howlader <span className="grad-text">Prethul</span>
           </h1>
-          <p className="mt-6 max-w-xl leading-relaxed text-mute">
-            I&apos;m Dipto Howlader Prethul, an aspiring AI/ML engineer passionate about building practical AI-powered applications, intelligent systems, and scalable backend solutions.
+          <p className="mt-5 text-lg font-medium text-accent sm:text-xl">AI/ML Engineer <span className="text-mute">|</span> Generative AI Developer</p>
+          <p className="mt-5 max-w-xl text-base leading-8 text-mute">
+            I build practical intelligent systems with machine learning, LLM applications and automation—turning ambitious ideas into useful working products.
           </p>
-          <p className="mt-4 text-lg">Currently exploring <Typewriter /></p>
-          <p className="mt-3 flex items-center gap-2 text-sm text-mute"><MapPin size={15} />Bangladesh</p>
+          <p className="mt-4 flex items-center gap-2 text-sm text-mute"><MapPin size={15} className="text-accent" />Bangladesh · Currently exploring <span className="text-ink"><Typewriter /></span></p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/projects" className="btn bg-gradient-to-r from-accent to-gold text-bg">Explore my projects <ArrowRight size={16} /></Link>
-            <Link href="/cv" className="btn border border-white/15 hover:border-accent">View CV</Link>
-            <a href={`mailto:${EMAIL}`} className="btn border border-white/15 hover:border-gold"><Mail size={16} />Email me</a>
+            <Link href="/projects" className="btn btn-primary">Explore My Projects <ArrowRight size={17} /></Link>
+            <a href="/resume.pdf" download className="btn border border-white/15 bg-white/[.03] hover:border-accent/60"><Download size={16} />Download My CV</a>
           </div>
-          <div className="mt-6 flex items-center gap-5 text-mute">
-            <a href={GH} target="_blank" rel="noreferrer" aria-label="GitHub" className="transition hover:text-accent"><Github size={19} /></a>
-            <a href={LI} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="transition hover:text-accent"><Linkedin size={19} /></a>
+          <div className="mt-7 flex items-center gap-5 text-mute">
+            <a href={GH} target="_blank" rel="noreferrer" aria-label="GitHub" className="social-link"><Github size={20} /></a>
+            <a href={LI} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="social-link"><Linkedin size={20} /></a>
             <span className="h-4 border-l border-white/15" />
-            <a href="#featured-work" className="inline-flex items-center gap-2 text-xs transition hover:text-ink">Scroll to explore <ArrowDown size={14} /></a>
+            <a href="#featured-work" className="inline-flex items-center gap-2 text-xs transition hover:text-ink">Scroll to explore <ArrowDown size={14} className="animate-bounce" /></a>
           </div>
         </div>
-        <div className="relative mx-auto w-full max-w-sm animate-float">
-          <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-tr from-accent/50 via-gold/40 to-accent/40 opacity-60 blur-3xl" />
-          <div className="relative rounded-[1.8rem] border border-white/10 bg-panel/70 p-3 shadow-2xl shadow-black/30">
-            <div className="relative overflow-hidden rounded-[1.35rem]">
-              <Image src="/profile.png" alt="Portrait of Dipto Howlader Prethul" width={460} height={460} priority className="aspect-square w-full object-cover" />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bg/95 via-bg/55 to-transparent px-5 pb-5 pt-16">
-                <p className="font-serif text-xl">Dipto Howlader Prethul</p>
-                <p className="mt-1 text-sm text-mute">AI/ML Engineer in the making</p>
-              </div>
-            </div>
-            <div className="mt-3 flex items-center justify-between px-2 pb-1 text-xs text-mute">
-              <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />Learning by building</span>
-              <span>Bangladesh</span>
-            </div>
+        <div className="hero-visual" aria-label="Portrait with AI and machine learning skills">
+          <div className="portrait-glow" />
+          <div className="orbit orbit-one" /><div className="orbit orbit-two" />
+          <div className="portrait-frame">
+            <Image src="/profile.png" alt="Dipto Howlader Prethul" width={520} height={520} priority sizes="(max-width: 768px) 80vw, 430px" className="portrait-image" />
+            <div className="portrait-status"><span /><div><b>Building with AI</b><small>ML · LLMs · Automation</small></div></div>
           </div>
-          <div className="absolute -right-4 top-8 rounded-xl border border-white/10 bg-panel/95 px-4 py-3 shadow-xl sm:-right-9">
-            <p className="text-xs text-mute">Focused on</p>
-            <p className="mt-1 text-sm font-medium text-accent">AI · ML · Automation</p>
-          </div>
+          {floatingSkills.map((skill) => <div key={skill.label} className={skill.className}><Sparkles size={12} />{skill.label}</div>)}
         </div>
       </section>
 

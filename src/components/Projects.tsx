@@ -13,9 +13,10 @@ export default function Projects() {
         className={`rounded-full px-4 py-2 text-sm transition ${f === t ? "bg-gradient-to-r from-accent to-gold text-bg" : "border border-white/10 text-mute hover:text-ink"}`}>{t}</button>))}</div>
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{list.map((p, i) => (
       <div key={p.title} className="animate-fadeUp flex" style={{ animationDelay: `${i * 70}ms` }}>
-        <Spot className="flex w-full flex-col">
-          <span className="text-xs text-accent">{p.cat}</span>
-          <h3 className="mt-2 text-lg font-semibold">{p.title}</h3>
+        <Spot className="project-card flex w-full flex-col">
+          <div className="project-card-accent" />
+          <span className="w-fit rounded-full border border-accent/15 bg-accent/[.07] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-accent">{p.cat}</span>
+          <h3 className="mt-4 text-xl font-semibold leading-snug">{p.title}</h3>
           <p className="mt-3 flex-1 text-sm leading-relaxed text-mute">{p.desc}</p>
           <div className="mt-4 flex flex-wrap gap-2">{p.stack.map(s => <span key={s} className="chip">{s}</span>)}</div>
           <div className="mt-5 flex gap-4 text-sm">

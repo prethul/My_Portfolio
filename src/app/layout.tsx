@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Link from "next/link";
-import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import ScrollBar from "@/components/ScrollBar";
 import { EMAIL, GH, LI } from "@/data/site";
 export const metadata: Metadata = {
+  metadataBase: new URL("https://diptoprethul.netlify.app"),
   title: "Dipto Howlader Prethul — AI/ML Engineer",
-  description: "Final-year CSE student building LLM applications, multi-agent systems and n8n automations.",
-  openGraph: { title: "Dipto Howlader Prethul", description: "Aspiring AI/ML Engineer", images: ["/profile.png"] },
+  description: "AI/ML Engineer and Generative AI Developer building machine learning, LLM applications and automation.",
+  openGraph: { title: "Dipto Howlader Prethul — AI/ML Engineer", description: "AI/ML Engineer and Generative AI Developer", images: ["/profile.png"] },
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1" /></head><body>
@@ -48,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <div className="border-t border-white/[.07]">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-mute sm:px-8 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Dipto Howlader Prethul. All rights reserved.</p>
-          <p>Designed with care · Built with Next.js</p>
+          <a href="#" className="inline-flex items-center gap-2 transition hover:text-accent">Back to top <ArrowUp size={14} /></a>
         </div>
       </div>
     </footer>
