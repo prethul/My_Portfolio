@@ -4,6 +4,9 @@ export const EMAIL = "howladerdipto18@gmail.com";
 export type Cat = "Generative AI" | "Machine Learning" | "Deep Learning";
 export interface Project { title: string; cat: Cat; desc: string; stack: string[]; repo: string; live?: string }
 export const projects: Project[] = [
+  { title: "AI-Powered LinkedIn Post Generator", cat: "Generative AI", repo: "https://github.com/prethul/AI-Powered-LinkedIn-Post-Generator",
+    desc: "Generates polished, professional LinkedIn posts from a topic using an AI-powered content generation workflow.",
+    stack: ["Python","LangChain","LLM APIs","Prompt Engineering"] },
   { title: "Promptica-AI — Multi-Agent Research System", cat: "Generative AI", repo: "https://github.com/prethul/AI-Powered-Multi-Agent-Research-System",
     desc: "Four LLM agents work in sequence: search (Tavily), reader, writer and critic, producing a reviewed research report through a Streamlit UI.",
     stack: ["LangChain","Gemini","Tavily","Streamlit"] },
