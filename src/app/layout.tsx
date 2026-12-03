@@ -3,7 +3,6 @@ import "./globals.css";
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import Navbar from "@/components/Navbar";
-import ScrollBar from "@/components/ScrollBar";
 import { EMAIL, GH, LI } from "@/data/site";
 export const metadata: Metadata = {
   metadataBase: new URL("https://diptoprethul.netlify.app"),
@@ -15,7 +14,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1" /></head><body>
     <div className="gridbg fixed inset-0 -z-10" />
     <div className="blob bg-accent -left-32 top-10" /><div className="blob bg-gold -right-32 top-[45%]" style={{ animationDelay: "-8s" }} />
-    <ScrollBar /><Navbar />{children}
+    <Navbar />{children}
     <footer className="mt-10 border-t border-white/10 bg-panel/30">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_.8fr_1fr] md:py-14">
         <div>

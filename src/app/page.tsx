@@ -7,6 +7,7 @@ import {
 import Typewriter from "@/components/Typewriter";
 import Spot from "@/components/Spot";
 import Reveal from "@/components/Reveal";
+import Magnetic from "@/components/Magnetic";
 import { EMAIL, GH, LI, projects } from "@/data/site";
 
 const tech = ["Python", "PyTorch", "LangChain", "Gemini", "OpenAI", "n8n", "FastAPI", "Streamlit", "Pandas", "NumPy", "Hugging Face", "Git"];
@@ -47,16 +48,17 @@ export default function Home() {
           </span>
           <p className="mt-7 text-sm font-medium uppercase tracking-[0.32em] text-mute">Hello, I&apos;m</p>
           <h1 className="mt-3 max-w-3xl text-5xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl lg:text-[5.25rem]">
-            Dipto Howlader <span className="grad-text">Prethul</span>
+            <span className="hero-name-line">Dipto Howlader</span>
+            <span className="hero-last-name">Prethul</span>
           </h1>
-          <p className="mt-5 text-lg font-medium text-accent sm:text-xl">AI/ML Engineer <span className="text-mute">|</span> Generative AI Developer</p>
+          <p className="mt-5 text-lg font-medium text-accent sm:text-xl">AI/ML Engineer <span className="text-mute">|</span> Generative AI Developer <span className="text-mute">|</span> LangChain &amp; LangGraph</p>
           <p className="mt-5 max-w-xl text-base leading-8 text-mute">
             I build practical intelligent systems with machine learning, LLM applications and automation—turning ambitious ideas into useful working products.
           </p>
           <p className="mt-4 flex items-center gap-2 text-sm text-mute"><MapPin size={15} className="text-accent" />Bangladesh · Currently exploring <span className="text-ink"><Typewriter /></span></p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/projects" className="btn btn-primary">Explore My Projects <ArrowRight size={17} /></Link>
-            <a href="/resume.pdf" download className="btn border border-white/15 bg-white/[.03] hover:border-accent/60"><Download size={16} />Download My CV</a>
+            <Magnetic><Link href="/projects" className="btn btn-primary">Explore My Projects <ArrowRight size={17} /></Link></Magnetic>
+            <Magnetic><a href="/resume.pdf" download className="btn border border-white/15 bg-white/[.03] hover:border-accent/60"><Download size={16} />Download My CV</a></Magnetic>
           </div>
           <div className="mt-7 flex items-center gap-5 text-mute">
             <a href={GH} target="_blank" rel="noreferrer" aria-label="GitHub" className="social-link"><Github size={20} /></a>
@@ -75,12 +77,6 @@ export default function Home() {
           {floatingSkills.map((skill) => <div key={skill.label} className={skill.className}><Sparkles size={12} />{skill.label}</div>)}
         </div>
       </section>
-
-      <div className="overflow-hidden border-y border-white/10 bg-white/[.015] py-4" aria-label="Technologies">
-        <div className="flex w-max animate-marquee gap-10 text-sm text-mute">
-          {[...tech, ...tech].map((item, index) => <span key={`${item}-${index}`} className="whitespace-nowrap">◆ {item}</span>)}
-        </div>
-      </div>
 
       <section id="featured-work" className="sec scroll-mt-20">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -101,6 +97,7 @@ export default function Home() {
                 <div className="mt-5 flex flex-wrap gap-2">
                   {project.stack.map((item) => <span key={item} className="chip">{item}</span>)}
                 </div>
+                <a href={project.repo} target="_blank" rel="noreferrer" className="mt-5 inline-flex w-fit items-center gap-2 text-xs text-accent hover:text-ink">View repository <ArrowUpRight size={14} /></a>
               </Spot>
             </Reveal>
           ))}
