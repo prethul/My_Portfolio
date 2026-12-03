@@ -1,4 +1,4 @@
-import Image from "next/image";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, BrainCircuit, Github, Linkedin,
@@ -9,6 +9,7 @@ import Spot from "@/components/Spot";
 import Reveal from "@/components/Reveal";
 import Magnetic from "@/components/Magnetic";
 import { EMAIL, GH, LI, projects } from "@/data/site";
+const NeuralScene = dynamic(() => import("@/components/NeuralScene"), { ssr: false });
 
 const tech = ["Python", "PyTorch", "LangChain", "Gemini", "OpenAI", "n8n", "FastAPI", "Streamlit", "Pandas", "NumPy", "Hugging Face", "Git"];
 const floatingSkills = [
@@ -51,9 +52,9 @@ export default function Home() {
             <span className="hero-name-line">Dipto Howlader</span>
             <span className="hero-last-name">Prethul</span>
           </h1>
-          <p className="mt-5 text-lg font-medium text-accent sm:text-xl">AI/ML Engineer <span className="text-mute">|</span> Generative AI Developer <span className="text-mute">|</span> LangChain &amp; LangGraph</p>
+          <p className="mt-5 text-lg font-medium text-accent sm:text-xl">AI/ML Engineer <span className="text-mute">|</span> Generative AI Developer</p>
           <p className="mt-5 max-w-xl text-base leading-8 text-mute">
-            I build practical intelligent systems with machine learning, LLM applications and automation—turning ambitious ideas into useful working products.
+            I turn ideas into practical AI systems, intelligent web apps, and automation workflows that are useful, reliable, and easy to use.
           </p>
           <p className="mt-4 flex items-center gap-2 text-sm text-mute"><MapPin size={15} className="text-accent" />Bangladesh · Currently exploring <span className="text-ink"><Typewriter /></span></p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -70,10 +71,8 @@ export default function Home() {
         <div className="hero-visual" aria-label="Portrait with AI and machine learning skills">
           <div className="portrait-glow" />
           <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-          <div className="portrait-frame">
-            <Image src="/profile.png" alt="Dipto Howlader Prethul" width={520} height={520} priority sizes="(max-width: 768px) 80vw, 430px" className="portrait-image" />
-            <div className="portrait-status"><span /><div><b>Building with AI</b><small>ML · LLMs · Automation</small></div></div>
-          </div>
+          <NeuralScene />
+          <div className="portrait-status"><span /><div><b>Building with AI</b><small>ML · LLMs · Automation</small></div></div>
           {floatingSkills.map((skill) => <div key={skill.label} className={skill.className}><Sparkles size={12} />{skill.label}</div>)}
         </div>
       </section>

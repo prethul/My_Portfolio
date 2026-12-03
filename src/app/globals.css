@@ -28,6 +28,9 @@ body{@apply bg-bg text-ink antialiased overflow-x-hidden}
 .hero-name-line{position:relative;width:max-content;max-width:100%;padding-bottom:.18em}
 .hero-name-line::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:.075em;min-height:4px;border-radius:999px;background:linear-gradient(90deg,#a78bfa,#3b82f6,#67e8f9,#a78bfa);background-size:220% 100%;box-shadow:0 0 .35em rgba(103,232,249,.65),0 .45em 1.2em rgba(139,92,246,.28);animation:shimmer 5s linear infinite}
 .hero-last-name{margin-top:.12em}
+.neural-scene{position:absolute;inset:0;z-index:1}
+.neural-scene canvas{height:100%!important;width:100%!important}
+.hero-visual>.portrait-status{z-index:5}
 .hero-visual{position:relative;height:520px;max-width:500px;width:100%;margin-inline:auto;animation:fadeUp 1s .12s cubic-bezier(.22,.8,.32,1) both}
 .portrait-glow{position:absolute;left:50%;top:48%;height:390px;width:390px;transform:translate(-50%,-50%);border-radius:9999px;background:radial-gradient(circle,rgba(94,234,212,.16),rgba(99,102,241,.09) 45%,transparent 70%);filter:blur(18px)}
 .portrait-frame{position:absolute;left:50%;top:50%;height:390px;width:390px;transform:translate(-50%,-50%);overflow:hidden;border:1px solid rgba(255,255,255,.13);border-radius:48% 48% 44% 44%;background:linear-gradient(145deg,rgba(94,234,212,.12),rgba(13,20,34,.95));box-shadow:0 30px 80px rgba(0,0,0,.42),0 0 60px rgba(94,234,212,.08)}
