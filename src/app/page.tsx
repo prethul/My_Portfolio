@@ -1,4 +1,3 @@
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, BrainCircuit, Github, Linkedin,
@@ -9,7 +8,6 @@ import Spot from "@/components/Spot";
 import Reveal from "@/components/Reveal";
 import Magnetic from "@/components/Magnetic";
 import { EMAIL, GH, LI, projects } from "@/data/site";
-const NeuralScene = dynamic(() => import("@/components/NeuralScene"), { ssr: false });
 
 const tech = ["Python", "PyTorch", "LangChain", "Gemini", "OpenAI", "n8n", "FastAPI", "Streamlit", "Pandas", "NumPy", "Hugging Face", "Git"];
 const floatingSkills = [
@@ -71,7 +69,9 @@ export default function Home() {
         <div className="hero-visual" aria-label="Portrait with AI and machine learning skills">
           <div className="portrait-glow" />
           <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-          <NeuralScene />
+          <div className="portrait-frame">
+            <img src="/profile.png" alt="Dipto Howlader Prethul" className="portrait-image" />
+          </div>
           <div className="portrait-status"><span /><div><b>Building with AI</b><small>ML · LLMs · Automation</small></div></div>
           {floatingSkills.map((skill) => <div key={skill.label} className={skill.className}><Sparkles size={12} />{skill.label}</div>)}
         </div>
