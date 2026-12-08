@@ -4,6 +4,9 @@ export const EMAIL = "howladerdipto18@gmail.com";
 export type Cat = "Generative AI" | "Machine Learning" | "Deep Learning" | "AI Automation";
 export interface Project { title: string; cat: Cat; desc: string; stack: string[]; repo: string; live?: string }
 export const projects: Project[] = [
+  { title: "AI-Powered Document Intelligence System", cat: "Generative AI", repo: "https://github.com/prethul/AI-Powered-Document-Intelligence-System",
+    desc: "Enterprise document intelligence platform that ingests invoices and business files, extracts and validates structured data, detects duplicates, verifies records across documents, and supports hybrid semantic search.",
+    stack: ["Next.js", "React", "TypeScript", "FastAPI", "Python", "SQLAlchemy", "Alembic", "Celery", "Redis", "PostgreSQL", "Supabase", "Drizzle ORM", "Gemini", "Google Document AI", "OCR", "Hybrid Search", "Docker", "Docker Compose"] },
   { title: "AI-Powered LinkedIn Post Generator", cat: "Generative AI", repo: "https://github.com/prethul/AI-Powered-LinkedIn-Post-Generator",
     desc: "Generates polished, professional LinkedIn posts from a topic using an AI-powered content generation workflow.",
     stack: ["Python", "LangChain", "LLM APIs", "Prompt Engineering"] },
