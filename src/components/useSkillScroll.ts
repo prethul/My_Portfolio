@@ -6,6 +6,10 @@ export function useSkillScroll(count: number) {
   const rail = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
+  const selected = useRef(index);
+  useEffect(() => {
+    selected.current = index;
+  }, [index]);
   const [pinned, setPinned] = useState(false);
   const travel = useRef({ top: 0, step: 0 });
   const pending = useRef<number | null>(null);
@@ -43,15 +47,29 @@ export function useSkillScroll(count: number) {
     function measure() {
       const h = panel.offsetHeight;
       const fits = desktop.matches && count > 1 && h + 126 <= innerHeight;
+      const bounds = track.getBoundingClientRect();
+      const start = bounds.top + window.scrollY;
       const top = Math.min(
-        Math.round(track.getBoundingClientRect().top + window.scrollY),
+        Math.round(start),
         Math.round(104 + Math.max(0, innerHeight - h - 120) / 2),
       );
       const step = fits ? Math.round(Math.min(460, innerHeight * 0.42)) : 0;
+      const old = travel.current;
       travel.current = { top, step };
       panel.style.top = step ? top + "px" : "";
       track.style.setProperty("--travel", step * (count - 1) + "px");
       setPinned(fits);
+      // Keep the same card in view if a resize shortens or removes the sticky track.
+      if (visible && old.step !== step) {
+        const before = old.top - bounds.top;
+        if (before >= -64 && before <= old.step * (count - 1) + 64) {
+          pending.current = null;
+          window.scrollTo({
+            top: start - (step ? top : 104) + selected.current * step,
+            behavior: "instant",
+          });
+        }
+      }
       schedule();
     }
     const resize = new ResizeObserver(measure);

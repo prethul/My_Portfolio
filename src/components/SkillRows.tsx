@@ -177,12 +177,14 @@ export default function SkillRows({ standalone }: { standalone?: boolean }) {
             event.metaKey
           )
             return;
+          const direction = ["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 1;
+          if (index + direction < 0 || index + direction >= count) return;
           event.preventDefault();
           if ((event.target as HTMLElement).closest("[data-skill]"))
             nav.current
               ?.querySelector<HTMLButtonElement>("[aria-pressed=true]")
               ?.focus({ preventScroll: true });
-          advance(["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 1);
+          advance(direction);
         }}
       >
         <div className={styles.head}>
