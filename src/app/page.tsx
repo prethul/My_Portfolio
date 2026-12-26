@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { usePrefs } from "@/components/Preferences";
 import { Socials, Resume } from "@/components/Navbar";
-import NeuralScene from "@/components/NeuralScene";
+import HeroVisualization from "@/components/HeroVisualization";
 import Magnetic from "@/components/Magnetic";
 import Projects from "@/components/Projects";
 import {
@@ -84,7 +84,7 @@ export default function Home() {
             <Socials />
           </div>
         </div>
-        <NeuralScene />
+        <HeroVisualization />
       </section>
       <Projects featured />
       <About />

@@ -1,32 +1,9 @@
-"use client";
-import { useEffect, useRef } from "react";
-import { usePrefs } from "./Preferences";
-
-const labels = [
-  ["Machine Learning", "Python"],
-  ["Generative AI", "Computer Vision"],
-  ["Automation", "Deep Learning"],
-];
-export default function NeuralScene() {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const { light } = usePrefs();
-  useEffect(() => {
-    const el = canvas.current!,
-      ctx = el.getContext("2d");
-    if (!ctx) return;
-    const c = ctx,
-      reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0,
-      visible = false,
-      last = 0,
-      time = 0,
-      size = 0;
-    let px = 0,
-      py = 0,
-      mx = 0,
-      my = 0,
-      near = false;
-    const tau = Math.PI * 2;
+// The carousel supplies time and pointer coordinates, including during redraws while paused.
+export function createNetwork(el:HTMLCanvasElement,light:boolean){
+ const ctx=el.getContext("2d");
+ if(!ctx)return ()=>{};
+ const c=ctx;
+     const tau = Math.PI * 2;
     const mint = light ? "#07876a" : "#9fffe1",
       amber = light ? "#b75310" : "#ffa855",
       white = light ? "#164b43" : "#faffff";
@@ -70,9 +47,14 @@ export default function NeuralScene() {
       g.addColorStop(1, color + "00");
       dot(x, y, r, g);
     }
-    function draw() {
-      const mobile = size < 440,
-        t = time,
+    return function draw(t:number,mx:number,my:number,size:number){
+ const pixels=Math.round(size*Math.min(1.75,window.devicePixelRatio));
+ if(el.width!==pixels||el.height!==pixels){
+ el.width=el.height=pixels;
+ c.setTransform(pixels/620,0,0,pixels/620,pixels/2,pixels/2);
+ }
+ const near=mx!==0||my!==0;
+ const mobile=size<440,
         spin = t * 0.068 + mx * 0.21,
         tilt = 0.27 * Math.sin(t * 0.24) + my * 0.22;
       const cos = Math.cos(tilt),
@@ -141,8 +123,13 @@ export default function NeuralScene() {
           c.globalAlpha = (1 - dist / limit) * 0.72 * a.k;
           c.beginPath();
           c.moveTo(a.x, a.y);
-          c.lineTo(b.x, b.y);
-          c.stroke();
+          c.lineTo(b.x,b.y);
+ c.stroke();
+ if((i*7+j)%31===0){
+ const phase=(t*.65+i*.31)%1;
+ c.globalAlpha=Math.sin(phase*Math.PI)*.95;
+ dot(a.x+(b.x-a.x)*phase,a.y+(b.y-a.y)*phase,2,white);
+ }
         }
         if (i % 3 === 0) {
           c.globalAlpha = 0.22;
@@ -204,74 +191,5 @@ export default function NeuralScene() {
       }
       c.restore();
     }
-    function animate(now: number) {
-      if (now - last >= 1000 / (size < 440 ? 28 : 50)) {
-        time += Math.min(60, now - last) / 1000;
-        last = now;
-        mx += (px - mx) * 0.075;
-        my += (py - my) * 0.075;
-        draw();
-      }
-      frame = requestAnimationFrame(animate);
-    }
-    function sync() {
-      cancelAnimationFrame(frame);
-      if (!visible || document.hidden) return;
-      if (reduce.matches) {
-        mx = my = 0;
-        near = false;
-      }
-      draw();
-      if (!reduce.matches) frame = requestAnimationFrame(animate);
-    }
-    function resize() {
-      size = el.clientWidth;
-      el.width = el.height = Math.round(
-        size * Math.min(1.75, devicePixelRatio),
-      );
-      const s = el.width / 620;
-      c.setTransform(s, 0, 0, s, el.width / 2, el.height / 2);
-      sync();
-    }
-    function move(e: PointerEvent) {
-      if (!visible || reduce.matches || e.pointerType === "touch") return;
-      const rect = el.getBoundingClientRect();
-      px = ((e.clientX - rect.left) / size) * 2 - 1;
-      py = ((e.clientY - rect.top) / size) * 2 - 1;
-      near = Math.max(Math.abs(px), Math.abs(py)) < 1;
-      px = Math.max(-1, Math.min(1, px));
-      py = Math.max(-1, Math.min(1, py));
-    }
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      sync();
-    });
-    const ro = new ResizeObserver(resize);
-    resize();
-    ro.observe(el);
-    io.observe(el);
-    window.addEventListener("pointermove", move);
-    document.addEventListener("visibilitychange", sync);
-    reduce.addEventListener("change", sync);
-    return () => {
-      cancelAnimationFrame(frame);
-      io.disconnect();
-      ro.disconnect();
-      window.removeEventListener("pointermove", move);
-      document.removeEventListener("visibilitychange", sync);
-      reduce.removeEventListener("change", sync);
-    };
-  }, [light]);
-  return (
-    <div className="network" aria-hidden>
-      <canvas ref={canvas} />
-      {labels.map((pair) => (
-        <div key={pair[0]}>
-          {pair.map((label) => (
-            <span key={label}>{label}</span>
-          ))}
-        </div>
-      ))}
-    </div>
-  );
+
 }
