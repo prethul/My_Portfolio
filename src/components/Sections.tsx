@@ -62,15 +62,9 @@ export function About({ standalone }: Props) {
   );
 }
 export function Skills({ standalone }: Props) {
-  const { t } = usePrefs();
   return (
     <section className="section">
-      <Reveal>
-        <Title standalone={standalone}>
-          {t("Skills & tools", "দক্ষতা ও প্রযুক্তি")}
-        </Title>
-      </Reveal>
-      <SkillRows />
+      <SkillRows standalone={standalone} />
     </section>
   );
 }
