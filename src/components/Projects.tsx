@@ -1,30 +1,34 @@
-"use client";
-import { useState } from "react";
-import { ArrowUpRight, Github, ExternalLink, Sparkles } from "lucide-react";
-import { projects, type Cat } from "@/data/site";
-import Spot from "./Spot";
-const tabs = ["All","Generative AI","Machine Learning","Deep Learning","AI Automation"] as const;
-export default function Projects() {
-  const [f, setF] = useState<(typeof tabs)[number]>("All");
-  const list = projects.filter(p => f === "All" || p.cat === (f as Cat));
-  return (<>
-    <div className="mb-8 flex flex-wrap gap-2">{tabs.map(t => (
-      <button key={t} onClick={() => setF(t)} aria-pressed={f === t}
-        className={`rounded-full px-4 py-2 text-sm transition ${f === t ? "bg-gradient-to-r from-accent to-gold text-bg" : "border border-white/10 text-mute hover:text-ink"}`}>{t}</button>))}</div>
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{list.map((p, i) => (
-      <div key={p.title} className="animate-fadeUp flex" style={{ animationDelay: `${i * 70}ms` }}>
-        <Spot className="project-card group flex w-full flex-col">
-          <div className="project-card-accent" />
-          <div className="project-visual flex items-center justify-between rounded-xl border border-white/10 p-4">
-            <span className="text-xs font-semibold tracking-[.18em] text-accent">0{(i + 1).toString()}</span>
-            <Sparkles size={18} className="text-violet" />
-          </div>
-          <span className="mt-5 w-fit rounded-full border border-accent/15 bg-accent/[.07] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-accent">{p.cat}</span>
-          <h3 className="mt-4 text-xl font-semibold leading-snug">{p.title}</h3>
-          <p className="mt-3 flex-1 text-sm leading-relaxed text-mute">{p.desc}</p>
-          <div className="mt-4 flex flex-wrap gap-2">{p.stack.map(s => <span key={s} className="chip">{s}</span>)}</div>
-          <div className="mt-5 flex gap-4 text-sm">
-            <a href={p.repo} target="_blank" rel="noreferrer" className="flex items-center gap-1 hover:text-accent"><Github size={15}/>Repository <ArrowUpRight size={13}/></a>
-            {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="flex items-center gap-1 hover:text-accent"><ExternalLink size={15}/>Live</a>}</div>
-        </Spot></div>))}</div></>);
-}
+"use client"
+import Link from "next/link"
+import {useState} from "react"
+import {ArrowUpRight,Github,Files,Linkedin,Network,HeartPulse,TextQuote,Brain,Clapperboard} from "lucide-react"
+import {projects} from "@/data/site"
+import {usePrefs} from "./Preferences"
+import Reveal from "./Reveal"
+const art=[
+[Files,"#7cf8ce","ইনভয়েস ও ব্যবসায়িক নথি থেকে তথ্য সংগ্রহ ও যাচাই করে। একই নথির একাধিক কপি শনাক্ত করে, বিভিন্ন নথির তথ্য মেলায় এবং হাইব্রিড সার্চের সুবিধা দেয়।"],
+[Linkedin,"#97ccff","একটি বিষয় থেকে এআইয়ের সাহায্যে পেশাদার LinkedIn পোস্ট তৈরি করে।"],
+[Network,"#ffba79","চারটি এআই এজেন্ট পর্যায়ক্রমে তথ্য খোঁজে, পড়ে, লেখে ও পর্যালোচনা করে। Streamlit-এ চূড়ান্ত গবেষণা প্রতিবেদন দেখা যায়।"],
+[HeartPulse,"#ff9f96","বুকিংয়ের আগে চ্যাটে উপসর্গ যাচাই করে। n8n দিয়ে Google Sheets-এ অ্যাপয়েন্টমেন্ট সংরক্ষণ করে এবং Gmail-এ নিশ্চিতকরণ পাঠায়।"],
+[TextQuote,"#cfb5ff","PyTorch-এ ফাইন-টিউন করা T5 মডেল দিয়ে লেখার সারাংশ তৈরি করে। FastAPI দিয়ে তৈরি অ্যাপটি Render-এ চলে।"],
+[Brain,"#8ff0ff","লেখায় মানসিক স্বাস্থ্য সমস্যার সম্ভাব্য লক্ষণ শনাক্ত করতে মেশিন লার্নিং ও NLP ব্যবহার করে।"],
+[Clapperboard,"#ffdc8d","চলচ্চিত্রের বিভিন্ন বৈশিষ্ট্য মিলিয়ে একই ধরনের সিনেমার পরামর্শ দেয়।"]
+] as const
+const filters=["All",...new Set(projects.map(p=>p.cat))]
+export default function Projects({featured=false}:{featured?:boolean}){
+const {t}=usePrefs(),[filter,setFilter]=useState("All")
+const Heading=featured?"h2":"h1"
+const list=filter==="All"?featured?projects.slice(0,3):projects:projects.filter(p=>filter===p.cat)
+return <section id="featured-work" className="section">
+<div className="row"><Heading>{featured?t("Selected Work","নির্বাচিত কাজ"):t("All Projects","সব প্রকল্প")}</Heading>
+{featured&&<Link href="/projects">{t("All Projects","সব প্রকল্প")} <ArrowUpRight/></Link>}</div>
+<p>{t("A collection of projects exploring artificial intelligence, machine learning, and automation.","কৃত্রিম বুদ্ধিমত্তা, মেশিন লার্নিং ও অটোমেশন নিয়ে আমার কিছু কাজ।")}</p>
+<div className="filters">{filters.map(f=><button key={f} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f==="All"?t(f,"সব"):f}</button>)}</div>
+<div className="projects">{list.map((p,i)=>{
+const [Icon,color,bn]=art[projects.indexOf(p)]
+return <Reveal key={p.repo} delay={i*50}><article>
+<div className="art" style={{color}} aria-hidden><div><i/><i/><i/><Icon/></div></div>
+<div className="projectBody"><small>{p.cat}</small><h3>{p.title}</h3><p>{t(p.desc,bn)}</p>
+<div className="tags">{p.stack.slice(0,4).map(s=><span key={s}>{s}</span>)}</div>
+{p.stack.length>4&&<details><summary>{t("Full technology stack","সব প্রযুক্তি")}</summary>{p.stack.slice(4).join(" · ")}</details>}
+<div className="row"><a href={p.repo} target="_blank" rel="noreferrer"><Github/>GitHub <ArrowUpRight/></a>{p.live&&<a href={p.live} target="_blank" rel="noreferrer">{t("Live demo","ডেমো")} <ArrowUpRight/></a>}</div></div></article></Reveal>})}</div></section>}

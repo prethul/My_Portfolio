@@ -1,27 +1,21 @@
-"use client";
-import { FormEvent, useState } from "react";
-import { ArrowUpRight, Send } from "lucide-react";
-import { EMAIL } from "@/data/site";
-
-export default function ContactForm() {
-  const [sent, setSent] = useState(false);
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const subject = encodeURIComponent(`Portfolio enquiry from ${form.get("name")}`);
-    const body = encodeURIComponent(`Name: ${form.get("name")}\nEmail: ${form.get("email")}\n\n${form.get("message")}`);
-    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-    setSent(true);
-  };
-  return <form onSubmit={submit} className="card grid gap-4 p-5 sm:p-7">
-    <div className="grid gap-4 sm:grid-cols-2">
-      <label className="grid gap-2 text-xs font-medium text-mute">Name<input required name="name" className="field" placeholder="Your name" /></label>
-      <label className="grid gap-2 text-xs font-medium text-mute">Email<input required type="email" name="email" className="field" placeholder="you@example.com" /></label>
-    </div>
-    <label className="grid gap-2 text-xs font-medium text-mute">Message<textarea required name="message" rows={5} className="field resize-none" placeholder="Tell me about your idea..." /></label>
-    <div className="flex flex-wrap items-center gap-4">
-      <button type="submit" className="btn btn-primary"><Send size={15} />Open email draft <ArrowUpRight size={14} /></button>
-      {sent && <span className="text-xs text-accent">Your email app should open now.</span>}
-    </div>
-  </form>;
+"use client"
+import {FormEvent,useState} from "react"
+import {Send} from "lucide-react"
+import {EMAIL} from "@/data/site"
+import {usePrefs} from "./Preferences"
+export default function ContactForm(){
+const {t}=usePrefs(),[sent,setSent]=useState(false)
+function submit(event:FormEvent<HTMLFormElement>){
+event.preventDefault()
+const data=new FormData(event.currentTarget)
+const subject=encodeURIComponent(t("Portfolio enquiry from ","পোর্টফোলিও নিয়ে যোগাযোগ — ")+data.get("name"))
+const body=encodeURIComponent(`${t("Name","নাম")}: ${data.get("name")}\n${t("Email","ইমেইল")}: ${data.get("email")}\n\n${data.get("message")}`)
+window.location.href=`mailto:${EMAIL}?subject=${subject}&body=${body}`
+setSent(true)
 }
+return <form onSubmit={submit}>
+<label>{t("Name","নাম")}<input required name="name" autoComplete="name"/></label>
+<label>{t("Email","ইমেইল")}<input required name="email" type="email" autoComplete="email"/></label>
+<label>{t("Message","বার্তা")}<textarea required name="message" rows={4} placeholder={t("Tell me about your idea…","আপনার ভাবনা লিখুন…")}/></label>
+<button className="btn primary"><Send/>{t("Open email draft","ইমেইলের খসড়া খুলুন")}</button>
+<small role="status">{sent?t("If your email app didn't open, use the email address on this page.","ইমেইল অ্যাপ না খুললে এই পৃষ্ঠার ইমেইল ঠিকানা ব্যবহার করুন।"):t("Review and send the draft in your email app.","ইমেইল অ্যাপে খসড়াটি দেখে পাঠিয়ে দিন।")}</small></form>}

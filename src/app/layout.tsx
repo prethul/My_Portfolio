@@ -1,56 +1,17 @@
-import type { Metadata } from "next";
-import "./globals.css";
-import Link from "next/link";
-import { ArrowUp, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import { EMAIL, GH, LI } from "@/data/site";
-export const metadata: Metadata = {
-  metadataBase: new URL("https://diptoprethul.netlify.app"),
-  title: "Dipto Howlader Prethul — AI/ML Engineer",
-  description: "AI/ML Engineer and Generative AI Developer building machine learning, LLM applications and automation.",
-  openGraph: { title: "Dipto Howlader Prethul — AI/ML Engineer", description: "AI/ML Engineer and Generative AI Developer", images: ["/profile.png"] },
-};
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1" /></head><body>
-    <div className="gridbg fixed inset-0 -z-10" />
-    <div className="blob bg-accent -left-32 top-10" /><div className="blob bg-gold -right-32 top-[45%]" style={{ animationDelay: "-8s" }} />
-    <Navbar />{children}
-    <footer className="mt-10 border-t border-white/10 bg-panel/30">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_.8fr_1fr] md:py-14">
-        <div>
-          <Link href="/" className="font-serif text-2xl text-ink">Prethul<span className="text-accent">.</span></Link>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-mute">
-            Aspiring AI/ML engineer building practical applications with machine learning, generative AI and automation.
-          </p>
-          <div className="mt-5 flex items-center gap-3">
-            <a href={GH} target="_blank" rel="noreferrer" aria-label="GitHub" className="rounded-lg border border-white/10 p-2.5 text-mute transition hover:border-accent/40 hover:text-accent"><Github size={17} /></a>
-            <a href={LI} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="rounded-lg border border-white/10 p-2.5 text-mute transition hover:border-accent/40 hover:text-accent"><Linkedin size={17} /></a>
-            <a href={`mailto:${EMAIL}`} aria-label="Email" className="rounded-lg border border-white/10 p-2.5 text-mute transition hover:border-accent/40 hover:text-accent"><Mail size={17} /></a>
-          </div>
-        </div>
-        <div>
-          <h2 className="text-sm font-semibold text-ink">Explore</h2>
-          <ul className="mt-4 space-y-3 text-sm text-mute">
-            <li><Link href="/about" className="transition hover:text-accent">About</Link></li>
-            <li><Link href="/projects" className="transition hover:text-accent">Projects</Link></li>
-            <li><Link href="/skills" className="transition hover:text-accent">Skills</Link></li>
-            <li><Link href="/experience" className="transition hover:text-accent">Experience</Link></li>
-          </ul>
-        </div>
-        <div>
-          <h2 className="text-sm font-semibold text-ink">Let&apos;s connect</h2>
-          <p className="mt-4 text-sm leading-relaxed text-mute">Open to AI/ML opportunities and thoughtful collaborations.</p>
-          <a href={`mailto:${EMAIL}`} className="mt-4 inline-flex max-w-full items-center gap-2 break-all text-sm text-accent transition hover:text-gold">
-            {EMAIL}<ArrowUpRight size={15} />
-          </a>
-        </div>
-      </div>
-      <div className="border-t border-white/[.07]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-mute sm:px-8 md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} Dipto Howlader Prethul. All rights reserved.</p>
-          <a href="#" className="inline-flex items-center gap-2 transition hover:text-accent">Back to top <ArrowUp size={14} /></a>
-        </div>
-      </div>
-    </footer>
-  </body></html>);
-}
+import type {Metadata} from "next"
+import "@fontsource-variable/manrope"
+import "@fontsource/hind-siliguri/bengali-400.css"
+import "@fontsource/hind-siliguri/bengali-700.css"
+import "./globals.css"
+import Navbar,{Footer} from "@/components/Navbar"
+import {Preferences} from "@/components/Preferences"
+const title="Dipto Howlader Prethul — AI/ML Engineer"
+const description="AI/ML Engineer and Generative AI Developer building machine learning, LLM applications and automation."
+export const metadata:Metadata={metadataBase:new URL("https://diptoprethul.netlify.app"),title:{default:title,template:"%s | "+title},description,openGraph:{title,description,images:["/profile.png"]}}
+const init=`try{const root=document.documentElement;root.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");root.lang=localStorage.getItem("lang")==="bn"?"bn":"en"}catch{}`
+function Background(){
+return <div className="terrain" aria-hidden><svg viewBox="0 0 1440 950" preserveAspectRatio="xMidYMid slice">
+{[[1150,190,12],[210,850,9],[70,-90,6]].map(([x,y,count])=><g key={x} transform={`translate(${x} ${y}) rotate(-32)`}>
+{Array.from({length:count},(_,i)=><path key={i} transform={`scale(${.28+i*.145} ${.26+i*.135}) rotate(${i*2})`} d="M-370 0C-388 -98 -235 -65 -230 -170S-92 -352 16 -266S179 -295 265 -225S258 -105 366 -55S456 148 297 160S206 330 69 277S-50 139 -161 201S-366 115 -370 0Z"/>)}</g>)}</svg></div>}
+export default function RootLayout({children}:{children:React.ReactNode}){
+return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:init}}/></head><body id="top"><Background/><Preferences><Navbar/>{children}<Footer/></Preferences></body></html>}

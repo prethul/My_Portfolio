@@ -1,6 +1,4 @@
-import Link from "next/link";
-export default function NotFound() {
-  return (<div className="sec text-center"><h1 className="grad-text font-serif text-7xl">404</h1>
-    <p className="mt-4 text-mute">Ei page ta khuje paoa jai nai.</p>
-    <Link href="/" className="btn mt-8 bg-accent text-bg">Back Home</Link></div>);
-}
+"use client"
+import Link from "next/link"
+import {usePrefs} from "@/components/Preferences"
+export default function NotFound(){const {t}=usePrefs();return <div className="wrap standalone"><h1>404</h1><p>{t("Page not found","পাতাটি পাওয়া যায়নি")}</p><Link className="btn primary" href="/">{t("Back home","হোমে ফিরুন")}</Link></div>}
