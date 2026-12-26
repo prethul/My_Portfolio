@@ -1,0 +1,193 @@
+.list {
+  --motion: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  --glow: rgba(94, 234, 180, 0.14);
+  --shadow: 0 6px 24px rgba(0, 239, 170, 0.12);
+  margin-top: 34px;
+  display: flex;
+  flex-direction: column;
+}
+:global([data-theme="light"]) .list {
+  --glow: rgba(25, 191, 147, 0.09);
+  --shadow: 0 5px 14px rgba(0, 112, 82, 0.09);
+}
+.row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 12px;
+  padding: 25px 0;
+  border-bottom: 1px solid var(--line);
+}
+.row::before,
+.row::after {
+  content: "";
+  position: absolute;
+  inset: 2px -14px;
+  z-index: -1;
+  border-radius: 14px;
+  opacity: 0;
+  transition: opacity var(--motion);
+  pointer-events: none;
+}
+.row::before {
+  border-left: 3px solid var(--green);
+  background: color-mix(in srgb, var(--green) 6%, transparent);
+}
+.row[data-active="true"]::before {
+  opacity: 1;
+}
+@media (any-hover: hover) and (any-pointer: fine) {
+  .row::after {
+    background: radial-gradient(
+      350px circle at calc(var(--mouse-x, 0px) + 14px) var(--mouse-y, 0px),
+      var(--glow),
+      transparent 75%
+    );
+  }
+  .row[data-active="true"]:hover::after {
+    opacity: 1;
+  }
+}
+.row h3 {
+  font-size: 19px;
+  margin: 0;
+}
+.category {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  text-align: left;
+  letter-spacing: inherit;
+  transition:
+    color var(--motion),
+    transform var(--motion);
+}
+.category svg {
+  flex: none;
+  color: var(--mint);
+  transition: filter var(--motion);
+}
+.current .category {
+  color: var(--mint);
+  transform: translateX(6px);
+}
+.current .category svg {
+  filter: drop-shadow(
+    0 0 6px color-mix(in srgb, var(--green) 38%, transparent)
+  );
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.badge {
+  position: relative;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: var(--sub);
+  font-size: 15px;
+  transition:
+    transform var(--motion),
+    background-color var(--motion),
+    color var(--motion),
+    box-shadow var(--motion),
+    border-color var(--motion);
+}
+.current .badge {
+  border-color: color-mix(in srgb, var(--green) 32%, var(--line));
+}
+.current .badge[aria-pressed="true"] {
+  background: #75eac2;
+  color: #09251d;
+  border-color: var(--green);
+  box-shadow: var(--shadow);
+  transform: translateY(-3px) scale(1.03);
+}
+/* Keep the original hit area when the badge lifts. */
+.badge[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -4px;
+}
+.panel {
+  min-height: 102px;
+  display: grid;
+  align-items: center;
+  color: var(--muted);
+  font-size: 15px;
+}
+.panel > div {
+  animation: explain var(--motion) backwards;
+}
+.panel strong {
+  color: var(--mint);
+  font-size: 16px;
+}
+.panel strong::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+  margin: 0 14px;
+  vertical-align: middle;
+}
+@keyframes explain {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (max-width: 960px) {
+  .row {
+    grid-template-columns: minmax(220px, 35%) minmax(0, 1fr);
+  }
+  .category {
+    gap: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 16px 0 20px;
+  }
+  .panel {
+    min-height: 156px;
+    font-size: 14px;
+    padding: 8px 0;
+  }
+  .panel strong {
+    display: block;
+    margin-bottom: 4px;
+  }
+  .badge {
+    font-size: 14px;
+  }
+}
+@media (pointer: coarse) {
+  .badge {
+    min-height: 44px;
+  }
+  /* Move the single live region directly after the tapped row. */
+  .current ~ div:not(.panel) {
+    order: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .row::before,
+  .row::after {
+    transition: none;
+  }
+  .row::after {
+    display: none;
+  }
+}

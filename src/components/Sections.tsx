@@ -1,16 +1,9 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  BrainCircuit,
-  Workflow,
-  Code2,
-  Network,
-  Bot,
-  ExternalLink,
-  MapPin,
-} from "lucide-react";
-import { EMAIL, skills, experience } from "@/data/site";
+import { ExternalLink, MapPin } from "lucide-react";
+import { EMAIL, experience } from "@/data/site";
+import SkillRows from "./SkillRows";
 import { usePrefs } from "./Preferences";
 import { Resume, Socials } from "./Navbar";
 import ContactForm from "./ContactForm";
@@ -68,39 +61,16 @@ export function About({ standalone }: Props) {
     </section>
   );
 }
-const groups = [BrainCircuit, Bot, Network, Code2, Workflow];
 export function Skills({ standalone }: Props) {
   const { t } = usePrefs();
   return (
     <section className="section">
-      <Title standalone={standalone}>
-        {t("Skills & tools", "দক্ষতা ও প্রযুক্তি")}
-      </Title>
-      {Object.entries(skills).map(([name, items], i) => {
-        const Icon = groups[i] ?? Code2;
-        return (
-          <Reveal key={name} className="skill">
-            <h3>
-              <Icon />
-              {t(
-                name,
-                [
-                  "এআই ও মেশিন লার্নিং",
-                  "জেনারেটিভ এআই ও LLM",
-                  "ডিপ লার্নিং",
-                  "প্রোগ্রামিং ও ডেটা",
-                  "ব্যাকএন্ড ও অটোমেশন",
-                ][i] ?? name,
-              )}
-            </h3>
-            <div className="tags">
-              {items.map((s) => (
-                <span key={s}>{s}</span>
-              ))}
-            </div>
-          </Reveal>
-        );
-      })}
+      <Reveal>
+        <Title standalone={standalone}>
+          {t("Skills & tools", "দক্ষতা ও প্রযুক্তি")}
+        </Title>
+      </Reveal>
+      <SkillRows />
     </section>
   );
 }
