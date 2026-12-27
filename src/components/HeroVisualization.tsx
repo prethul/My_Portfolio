@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { usePrefs } from "./Preferences";
+import { createBrain } from "./Brain";
 import { createNetwork } from "./NeuralScene";
 import WebDevelopmentScene, { createWebFlow } from "./WebDevelopmentScene";
 import SecurityScene, { createShield } from "./SecurityScene";
@@ -22,11 +23,10 @@ const captions = [
 type Controller = {
   select: (i: number) => void;
   pause: () => void;
-  theme: (light: boolean) => void;
+  theme: (theme: string) => void;
 };
 export default function HeroVisualization() {
   const { theme, t } = usePrefs();
-  const light = theme === "light";
   const root = useRef<HTMLDivElement>(null);
   const controller = useRef<Controller | null>(null);
   const [current, setCurrent] = useState(0);
@@ -42,11 +42,9 @@ export default function HeroVisualization() {
       scene.querySelectorAll<HTMLElement>("." + s.label),
     );
     const canvas = view.querySelector("canvas")!;
-    let network = createNetwork(
-      canvas,
-      document.documentElement.dataset.theme === "light",
-    );
-    const render = [network, createWebFlow(scenes[1]), createShield(scenes[2])];
+    const illustration = (name: string) =>
+      name === "obsidian" ? createBrain(canvas) : createNetwork(canvas, name === "light");
+    const render = [illustration(document.documentElement.dataset.theme || "obsidian"), createWebFlow(scenes[1]), createShield(scenes[2])];
     const bar = host.querySelectorAll<HTMLElement>("[data-progress]");
     const caption = host.querySelector<HTMLElement>("." + s.caption)!;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -165,8 +163,7 @@ export default function HeroVisualization() {
         sync();
       },
       theme(value) {
-        network = createNetwork(canvas, value);
-        render[0] = network;
+        render[0] = illustration(value);
         paint();
       },
     };
@@ -200,7 +197,7 @@ export default function HeroVisualization() {
       motion.removeEventListener("change", preference);
     };
   }, []);
-  useEffect(() => controller.current?.theme(light), [light]);
+  useEffect(() => controller.current?.theme(theme), [theme]);
   return (
     <div ref={root} className={s.visual} data-hero-visual="">
       <div className={s.view} aria-hidden>

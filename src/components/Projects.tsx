@@ -95,7 +95,7 @@ export default function Projects({ featured = false }: { featured?: boolean }) {
           </button>
         ))}
       </div>
-      <div className="projects">
+      <div className={featured && filter === "All" ? "projects showcase" : "projects"}>
         {list.map((p, i) => {
           const [Icon, color, bn] = art[projects.indexOf(p)] ?? [
             Files,
@@ -106,13 +106,15 @@ export default function Projects({ featured = false }: { featured?: boolean }) {
             <Reveal key={p.repo} delay={i * 50}>
               <article>
                 {p.cover ? (
-                  <Image
-                    src={p.cover.src}
-                    alt={t(...p.cover.alt)}
-                    className="projectCover"
-                    placeholder="blur"
-                    sizes="(max-width: 640px) 91vw, (max-width: 960px) 45vw, min(30vw, 464px)"
-                  />
+                  <div className="device">
+                    <Image
+                      src={p.cover.src}
+                      alt={t(...p.cover.alt)}
+                      className="projectCover"
+                      placeholder="blur"
+                      sizes="(max-width: 640px) 91vw, (max-width: 960px) 45vw, min(46vw, 740px)"
+                    />
+                  </div>
                 ) : (
                   <div className="art" style={{ color }}>
                     <div>

@@ -16,7 +16,7 @@ import {
 import { EMAIL, GH, LI } from "@/data/site";
 import { usePrefs } from "./Preferences";
 
-const routes = [
+export const routes = [
   ["/", "Home", "হোম"],
   ["/projects", "Work", "কাজ"],
   ["/about", "About", "পরিচিতি"],
@@ -132,13 +132,14 @@ export default function Navbar() {
               {t("Switch to Bangla", "ইংরেজিতে দেখুন")}
             </span>
           </button>
-          <label className="theme" title={t("Choose theme", "??? ?????")}>
+          <label className="theme" title={t("Choose theme", "থিম বাছুন")}>
             <Palette />
             <select
-              aria-label={t("Choose theme", "??? ?????")}
+              aria-label={t("Choose theme", "থিম বাছুন")}
               value={theme}
               onChange={e => setTheme(e.target.value)}
             >
+              <option value="obsidian">Obsidian</option>
               <option value="nova">Nova</option>
               <option value="light">Paper</option>
               <option value="dark">Mint</option>

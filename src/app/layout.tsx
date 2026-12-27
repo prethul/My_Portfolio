@@ -3,6 +3,8 @@ import "@fontsource-variable/manrope";
 import "@fontsource/hind-siliguri/bengali-400.css";
 import "@fontsource/hind-siliguri/bengali-700.css";
 import "./globals.css";
+import "./obsidian.css";
+import Companion from "@/components/Companion";
 import Navbar, { Footer } from "@/components/Navbar";
 import { Preferences } from "@/components/Preferences";
 const title = "Dipto Howlader Prethul — AI/ML Engineer";
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
   description,
   openGraph: { title, description, images: ["/profile.png"] },
 };
-const init = `try{const root=document.documentElement;const theme=localStorage.getItem("theme");root.dataset.theme=["light","dark"].includes(theme)?theme:"nova";root.lang=localStorage.getItem("lang")==="bn"?"bn":"en"}catch{}`;
+const init = `try{const root=document.documentElement;const theme=localStorage.getItem("theme");root.dataset.theme=["light","dark","nova"].includes(theme)?theme:"obsidian";root.lang=localStorage.getItem("lang")==="bn"?"bn":"en"}catch{}`;
 function Background() {
   return (
     <div className="terrain" aria-hidden>
@@ -44,7 +46,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="nova" suppressHydrationWarning>
+    <html lang="en" data-theme="obsidian" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: init }} />
       </head>
@@ -52,6 +54,7 @@ export default function RootLayout({
         <Background />
         <Preferences>
           <Navbar />
+          <Companion />
           {children}
           <Footer />
         </Preferences>

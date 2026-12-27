@@ -2,7 +2,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 const Context = createContext({
   bn: false,
-  theme: "nova",
+  theme: "obsidian",
   t: (en: string, bn: string) => en,
   toggleLanguage: () => {},
   setTheme: (value: string) => {},
@@ -10,10 +10,10 @@ const Context = createContext({
 export const usePrefs = () => useContext(Context);
 export function Preferences({ children }: { children: React.ReactNode }) {
   const [bn, setBn] = useState(false),
-    [theme, setTheme] = useState("nova");
+    [theme, setTheme] = useState("obsidian");
   useEffect(() => {
     setBn(document.documentElement.lang === "bn");
-    setTheme(document.documentElement.dataset.theme || "nova");
+    setTheme(document.documentElement.dataset.theme || "obsidian");
   }, []);
   function update(key: string, value: string) {
     if (key === "lang") {

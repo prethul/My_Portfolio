@@ -1,0 +1,191 @@
+﻿:root[data-theme="obsidian"] {
+  --bg: #06090d;
+  --surface: #11161e;
+  --glass: #10151dc9;
+  --line: #cee9ff24;
+  --text: #f6f9ff;
+  --muted: #adbaca;
+  --green: #70eed0;
+  --mint: #8cfde2;
+  --orange: #c4afff;
+  --ambient: #193a4038;
+  --warm: #17133544;
+  --shadow: inset 0 1px #ffffff12, 0 14px 48px #0004;
+}
+[data-theme="obsidian"] .terrain svg { display: none; }
+[data-theme="obsidian"] .terrain::before {
+  inset: -15%;
+  mask-image: linear-gradient(90deg, transparent, black 12% 88%, transparent);
+  background:
+    radial-gradient(ellipse 32% 60% at 77% 42%, #7037fa36, transparent 76%),
+    radial-gradient(ellipse 52% 31% at 65% 15%, transparent 36%, #1dcea525 54%, transparent 77%),
+    radial-gradient(ellipse 55% 35% at 84% 9%, transparent 45%, #318eff25 62%, transparent 80%);
+  transform: rotate(-18deg);
+  animation: aurora 14s ease-in-out alternate infinite;
+}
+@keyframes aurora {
+  to { transform: rotate(-7deg) scale(1.15) translateY(6%); }
+}
+[data-theme="obsidian"] .hero em {
+  background: linear-gradient(110deg, #90ffe2, #8cdaff 54%, #c5aeff);
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="obsidian"] u::after { display: none; }
+[data-theme="obsidian"] .btn.primary {
+  color: #041511;
+  background: linear-gradient(115deg, #83ffdc, #86d9ff);
+  box-shadow: 0 4px 28px #4decc322;
+}
+[data-theme="obsidian"] :is(nav,article,.status,.social a) {
+  background: linear-gradient(125deg,#ffffff0d,transparent 54%), var(--glass);
+  backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: var(--shadow);
+}
+[data-theme="obsidian"] [data-hero-visual] {
+  background: radial-gradient(ellipse at 42% 43%,#00ffc815,transparent 55%);
+}
+header, nav { transition: padding .38s, top .38s, max-width .38s; }
+@media (min-width: 1151px) {
+  .scrolled header { max-width: 1060px; top: 9px; }
+  .scrolled nav { padding-block: 5px; }
+  .scrolled .tabs { left: 44%; }
+}
+.brand img { animation: brandIntro .85s ease-out; }
+@keyframes brandIntro {
+  from { transform: scale(.4) rotate(-120deg); opacity: 0; }
+}
+.cursorGlow {
+  position: fixed;
+  inset: -60px auto auto -60px;
+  pointer-events: none;
+  z-index: 12;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, var(--mint) 2px, transparent 3px 8px, var(--mint) 9px, transparent 10px),
+              radial-gradient(circle, var(--green), transparent 68%);
+  opacity: .14;
+  transition: transform 90ms ease-out;
+  transform: translate(-200px,-200px);
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursorGlow { display: none; }
+}
+@media (max-width: 800px) {
+  [data-theme="obsidian"] .terrain::before { animation: none; transform: none; }
+  .hero .actions { gap: 8px; }
+  .hero .actions .btn { padding-inline: 12px; gap: 6px; }
+}
+@media (min-width: 961px) {
+  .showcase { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .showcase > :first-child { grid-column: 1 / -1; }
+  .showcase > :first-child article {
+    display: grid;
+    grid-template-columns: 56% 44%;
+  }
+}
+.showcase .device {
+  position: relative;
+  display: grid;
+  align-content: center;
+  perspective: 1000px;
+  padding: 8% 7%;
+  background: radial-gradient(ellipse at 65% 20%,var(--tint),transparent 72%), #0b101b;
+  --tint: #2d8884ab;
+}
+.showcase > :nth-child(2) .device { --tint: #4d64cfb3; }
+.showcase > :nth-child(3) .device { --tint: #aa523ba6; }
+.showcase .projectCover {
+  border: 5px solid #080a0e;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px #b4c1d580, 0 25px 32px #0009;
+  transform: rotateY(-9deg) rotateX(5deg);
+  transition: transform .65s cubic-bezier(.22,.8,.22,1);
+}
+.showcase article:is(:hover,:focus-within) .projectCover { transform: scale(1.06); }
+@supports (animation-timeline: view()) {
+  .showcase .device {
+    animation: focusFrame linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 95%;
+  }
+  @keyframes focusFrame { from { opacity: .5; scale: .94; } }
+}
+.askButton, .companion {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(24px);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+.askButton {
+  position: fixed;
+  z-index: 9;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-radius: 40px;
+  padding: 14px 19px;
+  font-weight: 750;
+  font-size: 14px;
+}
+.askButton svg, .companion small, .companion a { color: var(--mint); }
+.askButton:hover, .companion button:hover { border-color: var(--mint); }
+.companion {
+  width: min(440px,94vw);
+  max-height: 86dvh;
+  margin: auto;
+  padding: 0;
+  border-radius: 24px;
+  font-size: 15px;
+  overscroll-behavior: contain;
+}
+.companion::backdrop { background: #03071199; }
+body:has(.companion[open]) { overflow: hidden; }
+.companion > div { padding: 22px; }
+.companion strong { font-size: 21px; }
+.companion p { margin: 12px 0; white-space: pre-line; overflow-wrap: anywhere; }
+.companion :is(button, form, a, .suggestions) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.companion input { margin: 0; min-width: 0; }
+.companion button {
+  border: 1px solid var(--line);
+  background: var(--sub);
+  border-radius: 22px;
+  padding: 10px;
+}
+.companion .suggestions { flex-wrap: wrap; margin: 16px 0; font-size: 13px; }
+.commandList a { justify-content: space-between; padding: 8px; }
+.reply { max-height: 32dvh; overflow: auto; }
+.companion .modeSwitch { margin-top: 18px; font-size: 13px; }
+footer.wrap { padding-bottom: 92px; }
+@media (max-width: 960px) {
+  .askButton span { display: none; }
+  .askButton { padding: 14px; right: 12px; }
+}
+.activity {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: calc(var(--gap) * -.6) 0 var(--gap);
+}
+.activity a {
+  flex: 1 1 210px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--glass);
+  overflow-wrap: anywhere;
+}
+.activity a:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--mint);
+}
+.activity a:hover { border-color: var(--mint); }
