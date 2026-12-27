@@ -105,20 +105,24 @@ export default function Projects({ featured = false }: { featured?: boolean }) {
           return (
             <Reveal key={p.repo} delay={i * 50}>
               <article>
-                <div className="art" style={{ color }}>
-                  <div>
-                    {p.preview ? (
-                      <Image fill unoptimized src={p.preview.src} alt={t(...p.preview.alt)} />
-                    ) : (
-                      <>
-                        <i />
-                        <i />
-                        <i />
-                        <Icon aria-hidden />
-                      </>
-                    )}
+                {p.cover ? (
+                  <Image
+                    src={p.cover.src}
+                    alt={t(...p.cover.alt)}
+                    className="projectCover"
+                    placeholder="blur"
+                    sizes="(max-width: 640px) 91vw, (max-width: 960px) 45vw, min(30vw, 464px)"
+                  />
+                ) : (
+                  <div className="art" style={{ color }}>
+                    <div>
+                      <i />
+                      <i />
+                      <i />
+                      <Icon aria-hidden />
+                    </div>
                   </div>
-                </div>
+                )}
                 <div className="projectBody">
                   <small>{p.cat}</small>
                   <h3>{p.title}</h3>

@@ -592,8 +592,10 @@ summary {
 article .row {
   margin-top: 24px;
 }
-.art img {
-  object-fit: cover;
+.projectCover {
+  width: 100%;
+  height: auto;
+  flex-shrink: 0;
 }
 .projectSubtitle {
   font-size: 14px;
