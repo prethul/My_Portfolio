@@ -592,6 +592,34 @@ summary {
 article .row {
   margin-top: 24px;
 }
+.art img {
+  object-fit: cover;
+}
+.projectSubtitle {
+  font-size: 14px;
+  font-weight: 650;
+}
+.projectFeatures {
+  list-style: disc;
+  padding-inline-start: 1.3em;
+}
+.projectFeatures li {
+  margin-top: 8px;
+  padding-bottom: 0;
+}
+.projectFeatures li::before {
+  content: none;
+}
+article .projectLinks {
+  gap: 4px 10px;
+}
+.projectLinks a {
+  min-height: 44px;
+  gap: 5px;
+}
+.projectLinks svg {
+  width: 18px;
+}
 .about,
 .history,
 .contact {

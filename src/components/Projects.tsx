@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import {
   ArrowUpRight,
   Github,
   Files,
-  Linkedin,
+  MessagesSquare,
   Network,
   HeartPulse,
   TextQuote,
@@ -22,14 +23,14 @@ const art = [
     "ইনভয়েস ও ব্যবসায়িক নথি থেকে তথ্য সংগ্রহ ও যাচাই করে। একই নথির একাধিক কপি শনাক্ত করে, বিভিন্ন নথির তথ্য মেলায় এবং হাইব্রিড সার্চের সুবিধা দেয়।",
   ],
   [
-    Linkedin,
+    MessagesSquare,
     "#97ccff",
-    "একটি বিষয় থেকে এআইয়ের সাহায্যে পেশাদার LinkedIn পোস্ট তৈরি করে।",
+    "বাংলাদেশের নানা প্রান্তের অপরিচিত মানুষের সঙ্গে পরিচয় গোপন রেখে সরাসরি কথা বলার প্ল্যাটফর্ম। নিবন্ধন ছাড়াই একান্তে বা গ্রুপে চ্যাট করা যায়, আর কমিউনিটি ওয়ালে নাম প্রকাশ না করেই পোস্ট করা যায়।",
   ],
   [
     Network,
     "#ffba79",
-    "চারটি এআই এজেন্ট পর্যায়ক্রমে তথ্য খোঁজে, পড়ে, লেখে ও পর্যালোচনা করে। Streamlit-এ চূড়ান্ত গবেষণা প্রতিবেদন দেখা যায়।",
+    "সহজে নোড সাজিয়ে ও সংযুক্ত করে স্বয়ংক্রিয় ওয়ার্কফ্লো তৈরি, কনফিগার ও চালানো যায়। নির্দিষ্ট সময়ে বা কোনো ঘটনা ঘটলে বিভিন্ন সেবা একসঙ্গে কাজ করে। এতে বারবার একই কাজ করার ঝামেলা কমে ও সময় বাঁচে।",
   ],
   [
     HeartPulse,
@@ -104,23 +105,40 @@ export default function Projects({ featured = false }: { featured?: boolean }) {
           return (
             <Reveal key={p.repo} delay={i * 50}>
               <article>
-                <div className="art" style={{ color }} aria-hidden>
+                <div className="art" style={{ color }}>
                   <div>
-                    <i />
-                    <i />
-                    <i />
-                    <Icon />
+                    {p.preview ? (
+                      <Image fill unoptimized src={p.preview.src} alt={t(...p.preview.alt)} />
+                    ) : (
+                      <>
+                        <i />
+                        <i />
+                        <i />
+                        <Icon aria-hidden />
+                      </>
+                    )}
                   </div>
                 </div>
                 <div className="projectBody">
                   <small>{p.cat}</small>
                   <h3>{p.title}</h3>
+                  {p.preview && <strong className="projectSubtitle">{t(...p.preview.subtitle)}</strong>}
                   <p>{t(p.desc, bn)}</p>
                   <div className="tags">
                     {p.stack.slice(0, 4).map((s) => (
                       <span key={s}>{s}</span>
                     ))}
                   </div>
+                  {p.preview && (
+                    <details>
+                      <summary>{t("Project details", "প্রকল্পের বিস্তারিত")}</summary>
+                      <ul className="projectFeatures">
+                        {p.preview.features.map(([en, bn]) => (
+                          <li key={en}>{t(en, bn)}</li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
                   {p.stack.length > 4 && (
                     <details>
                       <summary>
@@ -129,14 +147,14 @@ export default function Projects({ featured = false }: { featured?: boolean }) {
                       {p.stack.slice(4).join(" · ")}
                     </details>
                   )}
-                  <div className="row">
+                  <div className={p.preview ? "row projectLinks" : "row"}>
                     <a href={p.repo} target="_blank" rel="noreferrer">
                       <Github />
-                      GitHub <ArrowUpRight />
+                      {p.preview ? t("View GitHub", "GitHub দেখুন") : "GitHub"} <ArrowUpRight />
                     </a>
                     {p.live && (
                       <a href={p.live} target="_blank" rel="noreferrer">
-                        {t("Live demo", "ডেমো")} <ArrowUpRight />
+                        {t("Live Demo", "ডেমো")} <ArrowUpRight />
                       </a>
                     )}
                   </div>

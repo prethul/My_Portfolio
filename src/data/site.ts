@@ -1,18 +1,62 @@
 export const GH = "https://github.com/prethul";
 export const LI = "https://www.linkedin.com/in/dipto-howlader-prethul-603808333/";
 export const EMAIL = "howladerdipto18@gmail.com";
-export type Cat = "Generative AI" | "Machine Learning" | "Deep Learning" | "AI Automation";
-export interface Project { title: string; cat: Cat; desc: string; stack: string[]; repo: string; live?: string }
+export type Cat = "Generative AI" | "Machine Learning" | "Deep Learning" | "AI Automation" | "Full-Stack Web Development" | "AI & Automation";
+export interface Project {
+  title: string;
+  cat: Cat;
+  desc: string;
+  stack: string[];
+  repo: string;
+  live?: string;
+  preview?: {
+    src: string;
+    alt: [string, string];
+    subtitle: [string, string];
+    features: [string, string][];
+  };
+}
 export const projects: Project[] = [
   { title: "AI-Powered Document Intelligence System", cat: "Generative AI", repo: "https://github.com/prethul/AI-Powered-Document-Intelligence-System",
     desc: "Enterprise document intelligence platform that ingests invoices and business files, extracts and validates structured data, detects duplicates, verifies records across documents, and supports hybrid semantic search.",
     stack: ["Next.js", "React", "TypeScript", "FastAPI", "Python", "SQLAlchemy", "Alembic", "Celery", "Redis", "PostgreSQL", "Supabase", "Drizzle ORM", "Gemini", "Google Document AI", "OCR", "Hybrid Search", "Docker", "Docker Compose"] },
-  { title: "AI-Powered LinkedIn Post Generator", cat: "Generative AI", repo: "https://github.com/prethul/AI-Powered-LinkedIn-Post-Generator",
-    desc: "Generates polished, professional LinkedIn posts from a topic using an AI-powered content generation workflow.",
-    stack: ["Python", "LangChain", "LLM APIs", "Prompt Engineering"] },
-  { title: "Promptica-AI — Multi-Agent Research System", cat: "Generative AI", repo: "https://github.com/prethul/AI-Powered-Multi-Agent-Research-System",
-    desc: "Four LLM agents work in sequence: search (Tavily), reader, writer and critic, producing a reviewed research report through a Streamlit UI.",
-    stack: ["LangChain", "Gemini", "Tavily", "Streamlit"] },
+  {
+    title: "Let's ConnectBD",
+    cat: "Full-Stack Web Development",
+    repo: "https://github.com/prethul/Let-s-ConnectBD",
+    live: "https://anonymous-real-time-random-chat-pla.vercel.app/",
+    desc: "An anonymous real-time communication platform that connects strangers across Bangladesh through private conversations, group chats, and anonymous community posts. Built with a focus on simplicity, privacy, and seamless real-time interaction without mandatory registration.",
+    stack: ["Next.js", "React", "TypeScript", "Socket.IO", "Tailwind CSS", "Node.js", "Express.js", "Zustand", "Motion", "Prisma", "PostgreSQL"],
+    preview: {
+      src: "/connectbd.jpg",
+      alt: ["Let's ConnectBD group chat lobby", "Let's ConnectBD-এর গ্রুপ চ্যাট লবি"],
+      subtitle: ["Anonymous Real-Time Chat Platform", "পরিচয় গোপন রেখে রিয়েল-টাইম চ্যাট"],
+      features: [
+        ["Meet a random stranger for a private chat without signing up.", "নিবন্ধন ছাড়াই অপরিচিত কারও সঙ্গে একান্তে চ্যাট করুন।"],
+        ["Join a public group or invite friends to a private room for up to six people.", "উন্মুক্ত গ্রুপে যোগ দিন বা ছয়জনের ব্যক্তিগত রুমে বন্ধুদের আমন্ত্রণ জানান।"],
+        ["Post and reply anonymously on the community wall.", "কমিউনিটি ওয়ালে নাম গোপন রেখে পোস্ট করুন ও উত্তর দিন।"],
+        ["Switch between Bangla and English or light and dark mode on mobile and desktop.", "মোবাইল ও ডেস্কটপে বাংলা বা ইংরেজি ভাষা এবং লাইট বা ডার্ক মোড বেছে নিন।"],
+      ],
+    },
+  },
+  {
+    title: "P8P — Bangla Automated Tool",
+    cat: "AI & Automation",
+    repo: "https://github.com/prethul/p8p-BanglaAutomated-Tool",
+    desc: "A visual workflow automation platform that enables users to design, configure, and execute automated workflows through an intuitive node-based interface. It supports event-driven processes, scheduled tasks, and service integrations to simplify repetitive work and improve productivity.",
+    stack: ["Next.js", "React Flow", "FastAPI", "Celery", "React", "TypeScript", "Tailwind CSS", "Python", "SQLAlchemy", "SQLite", "PostgreSQL", "Redis", "LangChain", "LangGraph", "OpenAI"],
+    preview: {
+      src: "/p8p.svg",
+      alt: ["Illustration of a P8P workflow branching to Telegram and Google Sheets", "P8P ওয়ার্কফ্লো থেকে Telegram ও Google Sheets-এ যাওয়ার দুটি পথের চিত্র"],
+      subtitle: ["Visual Workflow Automation Platform", "ভিজ্যুয়াল ওয়ার্কফ্লো অটোমেশন প্ল্যাটফর্ম"],
+      features: [
+        ["Drag and connect nodes, add If / Else branches or generate a workflow with AI.", "নোড টেনে এনে যুক্ত করুন, If / Else শর্ত দিন বা AI দিয়ে ওয়ার্কফ্লো তৈরি করুন।"],
+        ["Run manually, on a schedule, via webhook or on form submission.", "নিজে চালু করুন বা সময়সূচি, ওয়েবহুক কিংবা ফর্ম জমার মাধ্যমে চালান।"],
+        ["Connect AI Agent, HTTP Request, Telegram and Google Sheets nodes.", "AI Agent, HTTP Request, Telegram ও Google Sheets নোড যুক্ত করুন।"],
+        ["Track live execution status, inspect run history and restore earlier revisions.", "চলার সময় অগ্রগতি দেখুন, আগের রানগুলো পর্যালোচনা করুন ও পুরোনো সংস্করণ ফিরিয়ে আনুন।"],
+      ],
+    },
+  },
   { title: "Medi-Hub — AI Healthcare Booking", cat: "AI Automation", repo: "https://github.com/prethul/Medi-Hub-AI-Automated-Booking-System",
     desc: "AI symptom-checker chat before booking; confirmed appointments are logged to Google Sheets and confirmed by Gmail, all on an n8n backend.",
     stack: ["n8n", "OpenAI/Gemini", "Google Sheets", "Gmail"] },
