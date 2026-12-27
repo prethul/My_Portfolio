@@ -25,10 +25,11 @@ type Controller = {
   theme: (light: boolean) => void;
 };
 export default function HeroVisualization() {
-  const { light, t } = usePrefs();
+  const { theme, t } = usePrefs();
+  const light = theme === "light";
   const root = useRef<HTMLDivElement>(null);
   const controller = useRef<Controller | null>(null);
-  const [current, setCurrent] = useState(1);
+  const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
@@ -49,7 +50,7 @@ export default function HeroVisualization() {
     const bar = host.querySelectorAll<HTMLElement>("[data-progress]");
     const caption = host.querySelector<HTMLElement>("." + s.caption)!;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    let active = 1,
+    let active = 0,
       previous = -1,
       elapsed = 0,
       fade = transition,

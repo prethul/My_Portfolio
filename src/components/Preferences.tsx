@@ -2,18 +2,18 @@
 import { createContext, useContext, useEffect, useState } from "react";
 const Context = createContext({
   bn: false,
-  light: false,
+  theme: "nova",
   t: (en: string, bn: string) => en,
   toggleLanguage: () => {},
-  toggleTheme: () => {},
+  setTheme: (value: string) => {},
 });
 export const usePrefs = () => useContext(Context);
 export function Preferences({ children }: { children: React.ReactNode }) {
   const [bn, setBn] = useState(false),
-    [light, setLight] = useState(false);
+    [theme, setTheme] = useState("nova");
   useEffect(() => {
     setBn(document.documentElement.lang === "bn");
-    setLight(document.documentElement.dataset.theme === "light");
+    setTheme(document.documentElement.dataset.theme || "nova");
   }, []);
   function update(key: string, value: string) {
     if (key === "lang") {
@@ -21,7 +21,7 @@ export function Preferences({ children }: { children: React.ReactNode }) {
       setBn(value === "bn");
     } else {
       document.documentElement.dataset.theme = value;
-      setLight(value === "light");
+      setTheme(value);
     }
     try {
       localStorage.setItem(key, value);
@@ -31,10 +31,10 @@ export function Preferences({ children }: { children: React.ReactNode }) {
     <Context.Provider
       value={{
         bn,
-        light,
+        theme,
         t: (en, b) => (bn ? b : en),
         toggleLanguage: () => update("lang", bn ? "en" : "bn"),
-        toggleTheme: () => update("theme", light ? "dark" : "light"),
+        setTheme: value => update("theme", value),
       }}
     >
       {children}

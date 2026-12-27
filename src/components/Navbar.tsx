@@ -5,8 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   Menu,
   X,
-  Sun,
-  Moon,
+  Palette,
   ArrowUp,
   ArrowUpRight,
   Github,
@@ -62,7 +61,7 @@ export function Resume() {
 }
 export default function Navbar() {
   const path = usePathname(),
-    { bn, light, t, toggleLanguage, toggleTheme } = usePrefs();
+    { bn, theme, t, toggleLanguage, setTheme } = usePrefs();
   const [open, setOpen] = useState(false),
     trigger = useRef<HTMLButtonElement>(null);
   useEffect(() => setOpen(false), [path]);
@@ -133,15 +132,18 @@ export default function Navbar() {
               {t("Switch to Bangla", "ইংরেজিতে দেখুন")}
             </span>
           </button>
-          <button
-            className="theme"
-            onClick={toggleTheme}
-            aria-label={
-              light ? t("Dark mode", "ডার্ক মোড") : t("Light mode", "লাইট মোড")
-            }
-          >
-            {light ? <Moon /> : <Sun />}
-          </button>
+          <label className="theme" title={t("Choose theme", "??? ?????")}>
+            <Palette />
+            <select
+              aria-label={t("Choose theme", "??? ?????")}
+              value={theme}
+              onChange={e => setTheme(e.target.value)}
+            >
+              <option value="nova">Nova</option>
+              <option value="light">Paper</option>
+              <option value="dark">Mint</option>
+            </select>
+          </label>
           <Link className="btn primary" href="/cv">
             {t("Resume", "জীবনবৃত্তান্ত")}
             <ArrowUpRight />

@@ -19,20 +19,36 @@
   --ease: 0.28s ease;
   --gap: clamp(64px, 8vw, 122px);
 }
+:root[data-theme="nova"] {
+  --bg: #08091a;
+  --surface: #16172e;
+  --glass: #11132adb;
+  --line: #bfc5ff26;
+  --text: #faf9ff;
+  --muted: #b7bbd5;
+  --mint: #b3a6ff;
+  --orange: #67ecff;
+  --green: #a99aff;
+  --ambient: #6336e549;
+  --warm: #176fd52b;
+  --spectrum: linear-gradient(105deg, #cdb6ff, #999aff 48%, #62eaff);
+}
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f7faf6;
-  --surface: #fff;
-  --glass: #ffffffed;
-  --sub: #145a4209;
-  --line: #10352a25;
-  --text: #11221c;
-  --muted: #485b54;
-  --mint: #007052;
-  --orange: #ab4b11;
-  --ambient: #10b98a26;
-  --warm: #ed92371c;
-  --shadow: 0 14px 40px #1133220d;
+  --bg: #faf5e9;
+  --surface: #fffdf7;
+  --glass: #fffaf0ed;
+  --sub: #88351009;
+  --line: #5e351935;
+  --text: #30251f;
+  --muted: #69574c;
+  --mint: #ad401e;
+  --orange: #146560;
+  --green: #ff9666;
+  --ambient: #ffa55c29;
+  --warm: #d9935621;
+  --shadow: 0 8px 22px #643a160c;
+  --radius: 12px;
 }
 html {
   scroll-behavior: smooth;
@@ -256,7 +272,7 @@ textarea:focus {
   transform: translateY(-2px);
 }
 .btn.primary:hover {
-  background: #55dfb6;
+  background: color-mix(in srgb, var(--green), white 25%);
   color: #09261b;
 }
 a:hover svg:last-child {
@@ -299,7 +315,7 @@ small svg {
   border-radius: 50%;
   width: 8px;
   height: 8px;
-  box-shadow: 0 0 0 5px #19bf9324;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--green) 16%, transparent);
   animation: pulse 2.4s infinite;
 }
 h1,
@@ -331,7 +347,7 @@ u:after {
   right: -0.02em;
   height: 0.066em;
   border-radius: 10px;
-  background: linear-gradient(95deg, #11bd91 15%, #f28c45);
+  background: linear-gradient(95deg, var(--green) 15%, var(--orange));
   transform-origin: left;
   animation: underline 0.65s 0.45s both;
 }
@@ -976,7 +992,7 @@ footer .row .brand {
 }
 @keyframes pulse {
   50% {
-    box-shadow: 0 0 0 7px #19bf9310;
+    box-shadow: 0 0 0 7px transparent;
   }
 }
 @keyframes drift {
@@ -1020,4 +1036,79 @@ footer .row .brand {
     border-radius: 30px;
     background: var(--green);
   }
+}
+
+.tools .theme {
+  display: grid;
+  place-items: center;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--sub);
+}
+.theme select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.theme:focus-within, .theme:hover {
+  outline: 2px solid var(--mint);
+}
+[data-theme="nova"] .terrain svg,
+[data-theme="light"] .terrain svg {
+  display: none;
+}
+.terrain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+[data-theme="nova"] .terrain::before {
+  background:
+    radial-gradient(circle, #bfcaff99 .8px, transparent 1.3px) 0 0 / 179px 137px,
+    radial-gradient(circle, #c5b3ff80 .6px, transparent 1px) 18px 51px / 73px 97px,
+    radial-gradient(circle, #99deff66 .7px, transparent 1px) 52px 16px / 117px 71px;
+  mask-image: linear-gradient(115deg, #0005 30%, black);
+}
+[data-theme="nova"] .hero em,
+[data-theme="nova"] h2 em {
+  background: var(--spectrum);
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="nova"] u::after {
+  display: none;
+}
+[data-theme="nova"] .btn.primary {
+  background: var(--spectrum);
+  color: #101127;
+  box-shadow: 0 5px 30px #8667ff38;
+}
+[data-theme="nova"] [data-hero-visual] {
+  background: radial-gradient(ellipse at 50% 43%, #525fff4d, transparent 65%);
+}
+[data-theme="nova"] :is(.brand img, [data-scene="ai"] canvas, [data-scene="security"]) {
+  filter: hue-rotate(96deg);
+}
+[data-theme="light"] .terrain::before {
+  background-image: linear-gradient(#75411b0a 1px, transparent 1px),
+                    linear-gradient(90deg,#75411b0a 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+[data-theme="light"]:lang(en) :is(h1,h2) {
+  font-family: Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -.055em;
+}
+[data-theme="light"]:lang(en) :is(h1,h2) em {
+  font-style: italic;
+}
+[data-theme="light"] :is(nav,.btn,.tabs,.tabs i,.status) {
+  border-radius: 12px;
+}
+[data-theme="light"] :is(.brand img, [data-scene="ai"] canvas) {
+  filter: hue-rotate(-143deg) saturate(.85);
 }

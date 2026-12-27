@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description,
   openGraph: { title, description, images: ["/profile.png"] },
 };
-const init = `try{const root=document.documentElement;root.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");root.lang=localStorage.getItem("lang")==="bn"?"bn":"en"}catch{}`;
+const init = `try{const root=document.documentElement;const theme=localStorage.getItem("theme");root.dataset.theme=["light","dark"].includes(theme)?theme:"nova";root.lang=localStorage.getItem("lang")==="bn"?"bn":"en"}catch{}`;
 function Background() {
   return (
     <div className="terrain" aria-hidden>
@@ -44,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="nova" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: init }} />
       </head>
