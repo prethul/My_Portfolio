@@ -1,139 +1,139 @@
 <div align="center">
 
-# ✨ Dipto Howlader Prethul — Portfolio
+# Dipto Howlader Prethul · Portfolio
 
-### AI/ML Engineer · Automation Builder · Full-Stack Developer
+**AI/ML Engineer · Generative AI Developer**
 
-A fast, responsive personal portfolio showcasing my projects, skills, and journey in building real-world AI-powered systems.
+A bilingual (English / বাংলা), multi-theme portfolio built with Next.js and TypeScript.
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-diptoprethul.netlify.app-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://diptoprethul.netlify.app/)
+
+![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=flat-square&logo=nextdotjs)
+![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 
 <br />
 
-[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-diptoprethul.netlify.app-F59E0B?style=for-the-badge&logo=netlify&logoColor=white)](https://diptoprethul.netlify.app/)
-
-![Status](https://img.shields.io/badge/status-live-success?style=flat-square)
-![Deployed on Netlify](https://img.shields.io/badge/deployed%20on-Netlify-00C7B7?style=flat-square&logo=netlify&logoColor=white)
-![Responsive](https://img.shields.io/badge/responsive-yes-blue?style=flat-square)
-![License](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
+<img src="demos/obsidian.jpg" alt="Portfolio home page in the Obsidian theme" width="100%" />
 
 </div>
 
----
+## ✨ Features
 
-## 🚀 Live Preview
+- **Interactive hero visualization** covering AI, web development and AI security, with pause and play controls
+- **Ask Dipto assistant** that answers questions about skills, experience and projects from a local index. It needs no API key, and uses the browser's built-in AI model for English questions when one is available
+- **Command terminal** for quick navigation (`Ctrl + K` / `Cmd + K`, then `cd /projects`)
+- **English and Bangla** language toggle
+- **Four themes:** Obsidian, Nova, Paper and Mint
+- **Project showcase** with category filters, cover images and tech stacks
+- **Live GitHub activity** from the public GitHub API, with a project list as fallback
+- **Contact form** that opens a pre-filled email draft, so no backend is needed
+- **Responsive layout** with a skip-to-content link
 
-👉 **[https://diptoprethul.netlify.app/](https://diptoprethul.netlify.app/)**
----
+## 🎨 Themes
 
-## 👋 About
+| Obsidian | Nova |
+|:---:|:---:|
+| ![Obsidian theme](demos/obsidian.jpg) | ![Nova theme](demos/nova.jpg) |
+| **Paper** | **Mint** |
+| ![Paper theme](demos/paper.jpg) | ![Mint theme](demos/mint.jpg) |
 
-I'm **Dipto Howlader Prethul**, a final-year Computer Science & Engineering student at **Uttara University, Gazipur, Bangladesh**, focused on **AI/ML engineering**. My work spans ML model deployment, n8n automation workflows, and full-stack web development.
+<details>
+<summary><b>More screenshots</b></summary>
 
-This portfolio is a showcase of what I build — from AI healthcare platforms to LLM-powered multi-agent systems.
+<br />
 
----
+**Ask Dipto assistant**
 
-## 🎯 Features
+![Ask Dipto assistant](demos/assistant.jpg)
 
-- 🎨 **Modern, polished UI** with a clean visual identity
-- 📱 **Fully responsive** — looks great on mobile, tablet, and desktop
-- ⚡ **Fast loading** and lightweight
-- 🧩 **Project showcase** with descriptions, tech stacks, and links
-- 🛠️ **Skills & tech stack** section
-- 📄 **Resume / CV** access
-- 📬 **Contact section** to get in touch
-- 🌐 **Continuous deployment** via Netlify
+**Project showcase**
 
----
+![Project showcase](demos/showcase.jpg)
+
+**Mobile view**
+
+<p>
+  <img src="demos/obsidian-mobile.jpg" alt="Obsidian theme on mobile" width="24%" />
+  <img src="demos/nova-mobile.jpg" alt="Nova theme on mobile" width="24%" />
+  <img src="demos/paper-mobile.jpg" alt="Paper theme on mobile" width="24%" />
+  <img src="demos/mint-mobile.jpg" alt="Mint theme on mobile" width="24%" />
+</p>
+
+</details>
 
 ## 🧰 Tech Stack
 
-| Category | Technologies |
+| Area | Tools |
 |---|---|
-| **Frontend** | HTML5, CSS3, JavaScript |
-| **Deployment** | Netlify |
-| **Version Control** | Git & GitHub |
+| Framework | Next.js 14 (App Router), React 18 |
+| Language | TypeScript |
+| Styling | Tailwind CSS, CSS Modules, custom CSS |
+| Graphics | Canvas 2D, SVG, CSS animations |
+| Icons and fonts | Lucide React, Manrope, Hind Siliguri |
+| Hosting | Netlify |
 
-> 🔧 *Update this table to match the exact tools used in this repo.*
+## 🚀 Getting Started
 
----
+**Requirements:** Node.js 18.17 or newer, and npm.
 
-## 💼 Featured Projects
+```bash
+git clone https://github.com/prethul/My_Portfolio.git
+cd My_Portfolio
+npm ci
+npm run dev
+```
 
-| Project | Description | Tech |
-|---|---|---|
-| **Medi-Hub** | AI-powered healthcare appointment booking platform | n8n, AI, Webhooks |
-| **SmartHire** | AI recruitment automation platform | n8n, LLMs |
-| **Multi-Agent Research System** | Autonomous research pipeline with multiple cooperating agents | LangChain, Gemini, Tavily, Streamlit |
-| **Promptica-AI** | Generative AI project | LLM APIs |
-| **Titanic Survival Prediction** | ML prediction app | Python, scikit-learn |
+Then open [http://localhost:3000](http://localhost:3000). No environment variables are required.
 
----
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build |
 
 ## 📂 Project Structure
 
-```bash
+```text
 My_Portfolio/
-├── index.html        # Main page
-├── css/              # Stylesheets
-├── js/               # Scripts
-├── assets/           # Images, icons, resume
-└── README.md
+├── demos/               # README screenshots
+├── public/              # Images and resume.pdf
+├── src/
+│   ├── app/             # Routes, layout and global styles
+│   ├── components/      # UI, visualizations and assistant
+│   └── data/
+│       ├── site.ts              # Projects, skills, experience and links
+│       └── skillDescriptions.ts # Skill details
+├── next.config.js
+├── tailwind.config.ts
+└── package.json
 ```
 
-> 🔧 *Adjust to match your actual folder layout.*
+## ✏️ Updating the Content
 
----
+Most content lives in [`src/data/site.ts`](src/data/site.ts). Edit it to add a project, skill or experience entry, or to change the social links. To update the CV, replace `public/resume.pdf`.
 
-## ⚙️ Getting Started
+## 💼 Featured Work
 
-Run the portfolio locally in a few steps:
+| Project | What it does |
+|---|---|
+| [AI-Powered Document Intelligence System](https://github.com/prethul/AI-Powered-Document-Intelligence-System) | Extracts, validates and searches data from invoices and business files |
+| [Let's ConnectBD](https://github.com/prethul/Let-s-ConnectBD) ([live](https://anonymous-real-time-random-chat-pla.vercel.app/)) | Anonymous real-time chat platform |
+| [P8P: Bangla Automated Tool](https://github.com/prethul/p8p-BanglaAutomated-Tool) | Visual, node-based workflow automation |
+| [Medi-Hub](https://github.com/prethul/Medi-Hub-AI-Automated-Booking-System) | AI healthcare appointment booking on n8n |
+| [NLP Text Summarizer](https://github.com/prethul/NLP-Project-Text-summarizer-) | Fine-tuned T5 summarization served with FastAPI |
 
-```bash
-# 1. Clone the repository
-git clone https://github.com/prethul/My_Portfolio.git
+## 📫 Contact
 
-# 2. Move into the project folder
-cd My_Portfolio
-
-# 3. Open index.html in your browser
-#    or use a local server (recommended):
-npx serve .
-```
-
----
-
-## 🌍 Deployment
-
-This site is deployed on **Netlify** with automatic deploys on every push to the main branch.
-
-1. Push your changes to GitHub
-2. Netlify detects the commit and rebuilds
-3. The live site updates at **[diptoprethul.netlify.app](https://diptoprethul.netlify.app/)**
-
----
-
-## 📫 Connect With Me
-
-<div align="center">
-
-[![GitHub](https://img.shields.io/badge/GitHub-prethul-181717?style=for-the-badge&logo=github)](https://github.com/prethul)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Dipto_Howlader_Prethul-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/dipto-howlader-prethul-603808333/)
-[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-F59E0B?style=for-the-badge&logo=netlify&logoColor=white)](https://diptoprethul.netlify.app/)
-
-</div>
-
----
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
+- **Email:** [howladerdipto18@gmail.com](mailto:howladerdipto18@gmail.com)
+- **LinkedIn:** [Dipto Howlader Prethul](https://www.linkedin.com/in/dipto-howlader-prethul-603808333/)
+- **GitHub:** [@prethul](https://github.com/prethul)
 
 ---
 
 <div align="center">
 
-⭐ If you like this portfolio, consider giving the repo a star!
-
-Made with ❤️ by **Dipto Howlader Prethul**
+If you like this portfolio, consider giving the repo a ⭐
 
 </div>
